@@ -4,9 +4,11 @@ Chess Assist reads a new SteamVR screenshot of the VRChat 2D chess board, conver
 
 Stockfish is bundled with the installer. Python is not required.
 
-The app, installer, and shortcuts use a chess king icon. While Chess Assist is running, the watched folder picks up new screenshots. The bottom of the window shows a live status log.
+The app, installer, and both shortcuts use a chess king icon. While Chess Assist is running, the watched folder picks up new screenshots. The bottom of the window shows a live status log.
 
-Download `ChessAssist-Setup.exe` from the [v1.0.2 release](https://github.com/Ry-js/VR-Chess-Assist/releases/tag/v1.0.2). Install notes are in [INSTALL.txt](INSTALL.txt). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+With no piece selected on the Place bar, click a piece already on the board to select it, then click another square to move it.
+
+Download `ChessAssist-Setup.exe` from the [v1.0.3 release](https://github.com/Ry-js/VR-Chess-Assist/releases/tag/v1.0.3). Install notes are in [INSTALL.txt](INSTALL.txt). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
