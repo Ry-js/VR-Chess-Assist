@@ -8,7 +8,11 @@ The app, installer, and both shortcuts use a chess king icon. While Chess Assist
 
 With no piece selected on the Place bar, click a piece already on the board to select it, then click another square to move it.
 
-Download `ChessAssist-Setup.exe` from the [v1.0.3 release](https://github.com/Ry-js/VR-Chess-Assist/releases/tag/v1.0.3). Install notes are in [INSTALL.txt](INSTALL.txt). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+The latest stable release is [v1.0.3](https://github.com/Ry-js/VR-Chess-Assist/releases/tag/v1.0.3). Download `ChessAssist-Setup.exe` from that release unless you are testing a prerelease.
+
+[alpha-1.0.3](https://github.com/Ry-js/VR-Chess-Assist/releases/tag/alpha-1.0.3) is a prerelease. It is not the latest stable release. The source for that prerelease is in this repository. The handoff note at the top of [`chess_assist/recognizer.py`](chess_assist/recognizer.py) describes what the board reader currently does.
+
+Install notes are in [INSTALL.txt](INSTALL.txt). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 

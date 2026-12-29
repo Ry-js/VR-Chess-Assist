@@ -1,5 +1,13 @@
 # Changelog
 
+## alpha-1.0.3
+
+Prerelease. This is not the latest stable release. v1.0.3 remains the latest stable release.
+
+- Close-up 2D boards are found from the green and cream square colors, then read by matching each occupied square against `piece_templates_2d.npz`.
+- If that 2D read does not contain both kings, the reader falls back to the older gold-border board finder.
+- Hole-filling, sprite bounding-box checks, a luminance color split, and a full starting-position template bank were explored and are not integrated.
+
 ## v1.0.3
 
 - With no piece selected on the Place bar, click a piece already on the board to select it, then click another square to move it. Click the selected square again to clear the selection. Placing a new piece and deleting still work.

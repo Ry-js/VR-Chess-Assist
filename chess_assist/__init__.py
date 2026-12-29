@@ -1,0 +1,1 @@
+"""VRChat chess screenshot assistant."""
