@@ -1,0 +1,35 @@
+Chess Assist for Windows
+========================
+
+This installer includes Chess Assist and Stockfish. Python does not need to be installed.
+
+Install
+-------
+1. Copy ChessAssist-Setup.exe to the Windows PC.
+2. Double-click ChessAssist-Setup.exe.
+3. If Windows SmartScreen appears, choose More info, then Run anyway.
+4. Click Install. No administrator password is required.
+5. Leave "Start Chess Assist when setup finishes" checked, or start it later from the Start menu or the desktop shortcut named Chess Assist.
+
+The program is installed for the current Windows account at:
+%LOCALAPPDATA%\Programs\ChessAssist
+
+Settings stay in:
+%LOCALAPPDATA%\ChessAssist
+
+Test
+----
+1. Start Chess Assist.
+2. Confirm the board appears, the evaluation bar is beside the board, and the button says Analyze again.
+3. Wait for analysis to finish. The best move is a green arrow and the second move is a blue arrow.
+4. Use Change folder if screenshots are not in the folder the app is watching.
+5. Take a new screenshot. The app reads a new screenshot that appears after it starts.
+
+Uninstall
+---------
+Close Chess Assist first.
+Open Settings, go to Apps, select Chess Assist, and choose Uninstall.
+You can also run:
+"%LOCALAPPDATA%\Programs\ChessAssist\ChessAssist-Setup.exe" --uninstall
+
+Uninstall removes the program and its shortcuts. It leaves the settings folder in %LOCALAPPDATA%\ChessAssist.
