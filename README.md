@@ -4,7 +4,9 @@ Chess Assist reads a new SteamVR screenshot of the VRChat 2D chess board, conver
 
 Stockfish is bundled with the installer. Python is not required.
 
-Download `ChessAssist-Setup.exe` from the [v1.0.0 release](https://github.com/Ry-js/VR-Chess-Assist/releases/tag/v1.0.0). The same install notes are in [INSTALL.txt](INSTALL.txt).
+The app, installer, and shortcuts use a chess king icon. While Chess Assist is running, the watched folder picks up new screenshots.
+
+Download `ChessAssist-Setup.exe` from the [v1.0.1 release](https://github.com/Ry-js/VR-Chess-Assist/releases/tag/v1.0.1). Install notes are in [INSTALL.txt](INSTALL.txt). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
