@@ -15,7 +15,7 @@ if ROOT not in sys.path:
 
 def _progress_window():
     root = tk.Tk()
-    root.title("Chess Assist setup 1.1.0")
+    root.title("Chess Assist setup 1.1.1")
     root.configure(bg="#241e19")
     root.geometry("460x150")
     root.resizable(False, False)

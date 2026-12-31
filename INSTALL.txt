@@ -1,5 +1,5 @@
-Chess Assist for Windows
-========================
+Chess Assist 1.1.1 for Windows
+==============================
 
 This installer includes Chess Assist and Stockfish. Python does not need to be installed.
 

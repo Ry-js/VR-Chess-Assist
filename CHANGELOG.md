@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.1.1
+
+- This installer bundles Stockfish 19. Python is not required.
+- Screenshot reading uses OpenCV board detection and warping, then local piece template matching.
+- Queen color uses a square-center brightness cutoff of 75.
+- After a screenshot, Stockfish analyzes the FEN produced from that screenshot.
+- If Start Chess Assist when setup finishes is checked, Setup launches the app and closes. If it is unchecked, the finish message stays on top of other windows.
+
 ## v1.1.0
 
 - This installer bundles Stockfish 19. Python is not required.

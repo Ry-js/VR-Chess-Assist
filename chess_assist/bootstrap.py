@@ -116,7 +116,7 @@ def download_stockfish(progress=None):
     try:
         request = urllib.request.Request(
             STOCKFISH_URL,
-            headers={"User-Agent": "ChessAssist/1.1.0"},
+            headers={"User-Agent": "ChessAssist/1.1.1"},
         )
         with urllib.request.urlopen(request, timeout=60) as response:
             total = response.headers.get("Content-Length")
