@@ -73,6 +73,7 @@ class ChessApp:
         self._eval = {"white_cp": 0, "white_mate": None, "text": "0.0", "fraction": 0.5}
         self._arrows = []
         self._board_photo = None
+        self.flipped = False
 
         root.title("Chess Assist %s" % VERSION)
         root.configure(bg=BG)
@@ -82,8 +83,8 @@ class ChessApp:
                 root.iconbitmap(icon)
             except tk.TclError:
                 pass
-        root.minsize(980, 620)
-        root.geometry("1020x640")
+        root.minsize(980, 680)
+        root.geometry("1020x720")
         self._build()
         self._draw_board()
         self._refresh_side()
@@ -232,6 +233,19 @@ class ChessApp:
             pady=3,
         )
         self.side_btn.pack(side="left", padx=10)
+        tk.Button(
+            side_row,
+            text="Flip board",
+            command=self._flip_board,
+            bg=BUTTON,
+            fg=INK,
+            activebackground=BUTTON_ON,
+            activeforeground=INK,
+            relief="flat",
+            font=("Segoe UI", 10),
+            padx=10,
+            pady=3,
+        ).pack(side="left")
 
         think_row = tk.Frame(right, bg=BG)
         think_row.pack(fill="x", pady=4)
@@ -309,6 +323,45 @@ class ChessApp:
             padx=8,
             pady=6,
         ).pack(fill="x")
+        self.fen_entry = tk.Entry(
+            right,
+            bg=PANEL,
+            fg=INK,
+            insertbackground=INK,
+            relief="flat",
+            font=("Consolas", 9),
+        )
+        self.fen_entry.pack(fill="x", pady=(6, 0), ipady=4)
+        self.fen_entry.insert(0, self.position.fen())
+        fen_btns = tk.Frame(right, bg=BG)
+        fen_btns.pack(fill="x", pady=(6, 0))
+        tk.Button(
+            fen_btns,
+            text="Load FEN",
+            command=self._load_fen,
+            bg=BUTTON,
+            fg=INK,
+            activebackground=BUTTON_ON,
+            activeforeground=INK,
+            relief="flat",
+            font=("Segoe UI", 9),
+            padx=8,
+            pady=3,
+        ).pack(side="left")
+        tk.Button(
+            fen_btns,
+            text="Copy FEN",
+            command=self._copy_fen,
+            bg=BUTTON,
+            fg=INK,
+            activebackground=BUTTON_ON,
+            activeforeground=INK,
+            relief="flat",
+            font=("Segoe UI", 9),
+            padx=8,
+            pady=3,
+        ).pack(side="left", padx=(8, 0))
+        self.fen_entry.bind("<Return>", lambda _e: self._load_fen())
 
         self.status = tk.StringVar(value="")
         tk.Label(
@@ -366,6 +419,46 @@ class ChessApp:
         self._draw_board()
         self._analyse()
 
+    def _flip_board(self):
+        self.flipped = not self.flipped
+        self._held_square = None
+        self.position.selected = None
+        self._draw_board()
+        self._note("Board flipped." if self.flipped else "Board restored to White at the bottom.")
+
+    def _copy_fen(self):
+        fen = self.position.fen()
+        self.root.clipboard_clear()
+        self.root.clipboard_append(fen)
+        self.root.update_idletasks()
+        self._note("Copied the current FEN.")
+
+    def _load_fen(self):
+        text = self.fen_entry.get().strip()
+        if not text:
+            self._note("Paste a FEN to load.")
+            return
+        try:
+            board = chess.Board(text)
+        except ValueError as exc:
+            self._note("That FEN is not valid: %s" % exc)
+            return
+        if not board.is_valid():
+            self._note("That FEN is not a legal chess position.")
+            return
+        self.position.set_placement(board.board_fen())
+        self.position.set_side("w" if board.turn == chess.WHITE else "b")
+        self.settings["side_to_move"] = self.position.side
+        save_settings(self.settings)
+        self._held_square = None
+        self.position.selected = None
+        self._refresh_side()
+        self._draw_board()
+        self.fen_entry.delete(0, "end")
+        self.fen_entry.insert(0, self.position.fen())
+        self._note("Loaded FEN. Analyzing.")
+        self._analyse()
+
     def _save_think(self):
         try:
             seconds = float(self.think_var.get())
@@ -394,8 +487,12 @@ class ChessApp:
         row = event.y // self.square_px
         if event.x < self.margin or not (0 <= col < 8 and 0 <= row < 8):
             return None
-        file_index = col
-        rank_index = 7 - row
+        if self.flipped:
+            file_index = 7 - col
+            rank_index = row
+        else:
+            file_index = col
+            rank_index = 7 - row
         return chess.square_name(chess.square(file_index, rank_index))
 
     def _on_board_click(self, event):
@@ -454,12 +551,17 @@ class ChessApp:
         fraction = float(self._eval.get("fraction", 0.5))
         fraction = max(0.0, min(1.0, fraction))
         white_h = int(round(height * fraction))
-        # White sits at the bottom, matching White's side of the board.
+        # White sits on the same side as White's pieces on the board.
         self.eval_bar.create_rectangle(0, 0, width, height, fill="#1b1b1b", outline="#3a2a1e")
         if white_h > 0:
-            self.eval_bar.create_rectangle(
-                1, height - white_h, width - 1, height - 1, fill="#f4f1ea", outline=""
-            )
+            if self.flipped:
+                self.eval_bar.create_rectangle(
+                    1, 1, width - 1, white_h, fill="#f4f1ea", outline=""
+                )
+            else:
+                self.eval_bar.create_rectangle(
+                    1, height - white_h, width - 1, height - 1, fill="#f4f1ea", outline=""
+                )
         self.eval_text.set(self._eval.get("text") or "0.0")
 
     def _set_eval(self, white_cp, white_mate):
@@ -475,6 +577,9 @@ class ChessApp:
         size = self.square_px
         col = chess.square_file(square)
         row = 7 - chess.square_rank(square)
+        if self.flipped:
+            col = 7 - col
+            row = 7 - row
         return (
             self.margin + col * size + size / 2,
             row * size + size / 2,
@@ -523,14 +628,19 @@ class ChessApp:
             for col in range(8):
                 x0 = origin_x + col * size
                 y0 = origin_y + row * size
-                dark = (row + col) % 2 == 1
+                if self.flipped:
+                    file_index = 7 - col
+                    rank_index = row
+                else:
+                    file_index = col
+                    rank_index = 7 - row
+                dark = (file_index + rank_index) % 2 == 0
                 fill = WOOD_DARK if dark else WOOD_LIGHT
-                square_name = chess.square_name(chess.square(col, 7 - row))
+                square_name = chess.square_name(chess.square(file_index, rank_index))
                 if self.position.selected == square_name:
                     fill = SELECT
                 draw.rectangle((x0, y0, x0 + size - 1, y0 + size - 1), fill=fill, outline=WOOD_EDGE)
-                rank_index = 7 - row
-                square = chess.square(col, rank_index)
+                square = chess.square(file_index, rank_index)
                 piece = board.piece_at(square)
                 if piece:
                     sprite = render_piece(piece.symbol(), size)
@@ -554,7 +664,8 @@ class ChessApp:
             label_font = ImageFont.truetype("segoeui.ttf", 14)
         except OSError:
             label_font = ImageFont.load_default()
-        for i, file_name in enumerate("abcdefgh"):
+        files = "hgfedcba" if self.flipped else "abcdefgh"
+        for i, file_name in enumerate(files):
             label_draw.text(
                 (origin_x + i * size + size / 2, origin_y + 8 * size + self.margin / 2),
                 file_name,
@@ -563,9 +674,10 @@ class ChessApp:
                 anchor="mm",
             )
         for row in range(8):
+            rank_label = str(row + 1) if self.flipped else str(8 - row)
             label_draw.text(
                 (self.margin / 2, origin_y + row * size + size / 2),
-                str(8 - row),
+                rank_label,
                 fill=INK,
                 font=label_font,
                 anchor="mm",
@@ -607,7 +719,7 @@ class ChessApp:
                 array = np.frombuffer(data, dtype=np.uint8)
                 image = cv2.imdecode(array, cv2.IMREAD_COLOR)
                 if image is None:
-                    self._note("%s could not be read as an image." % name)
+                    self._note("Scan failed: %s could not be read as an image." % name)
                     return
                 self._note("Reading the board.")
                 result = recognize_bgr(image, self.position.side)
@@ -616,7 +728,7 @@ class ChessApp:
                 self._apply_recognition(path, result)
             except Exception as exc:
                 failure.append(exc)
-                self._note("Screenshot failed: %s" % exc)
+                self._note("Scan failed: %s" % exc)
             finally:
                 done.set()
 
@@ -632,7 +744,7 @@ class ChessApp:
     def _apply_recognition(self, path, result):
         name = os.path.basename(path)
         if not result.ok:
-            self._note("%s: %s" % (name, result.message))
+            self._note("Scan failed: %s" % (result.message or name))
             return
         # Side to move stays on the user's switch. Recognition does not flip it.
         self.position.set_placement(result.placement)

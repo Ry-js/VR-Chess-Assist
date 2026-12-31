@@ -13,7 +13,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 APP_NAME = "Chess Assist"
-APP_VERSION = "1.1.1"
+APP_VERSION = "1.1.2"
 INSTALL_DIR_NAME = "ChessAssist"
 UNINSTALL_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\ChessAssist"
 

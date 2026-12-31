@@ -1,14 +1,12 @@
-# Chess Assist 1.1.1
+# Chess Assist 1.1.2
 
 Chess Assist reads a new SteamVR screenshot of the VRChat 2D chess board, converts it to FEN, and shows Stockfish's two best moves.
 
 This installer bundles Stockfish 19. Python is not required.
 
-Screenshot reading uses OpenCV board detection and warping, then local piece template matching. Queen color uses a square-center brightness cutoff of 75. After a screenshot, Stockfish analyzes the FEN produced from that screenshot.
+You can paste or type a FEN and load it, copy the current FEN, and flip the board view. The latest release is [v1.1.2](https://github.com/Ry-js/VR-Chess-Assist/releases/tag/v1.1.2). Download `ChessAssist-Setup.exe` from that release. [v1.1.1](https://github.com/Ry-js/VR-Chess-Assist/releases/tag/v1.1.1) remains available as the previous download.
 
-If **Start Chess Assist when setup finishes** is checked, Setup launches the app and closes. If it is unchecked, the finish message stays on top of other windows.
-
-The latest release is [v1.1.1](https://github.com/Ry-js/VR-Chess-Assist/releases/tag/v1.1.1). Download `ChessAssist-Setup.exe` from that release. Install notes are in [INSTALL.txt](INSTALL.txt). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+Install notes are in [INSTALL.txt](INSTALL.txt). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
@@ -34,12 +32,19 @@ python run_app.py
 
 On first run the app installs any missing Python packages and downloads the official Stockfish Windows engine. Later runs reuse the downloaded engine.
 
+## During play
+
+- Paste or type a FEN, then load it to set the board, side to move, and Stockfish analysis.
+- Copy the current FEN to the clipboard.
+- Flip the board view.
+- If a screenshot scan fails, the status log says that the scan failed.
+
 ## Test
 
 1. Start Chess Assist.
 2. Confirm the board, the evaluation bar, and the **Analyze again** button.
 3. Confirm the green and blue move arrows.
-4. Confirm the status area at the bottom of the window.
+4. Confirm the window title shows version 1.1.2.
 5. Take a new screenshot after the app is running.
 
 ## Uninstall

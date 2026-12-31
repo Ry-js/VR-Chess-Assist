@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.1.2
+
+- Paste or type a FEN, then load it to set the board, side to move, and Stockfish analysis.
+- Copy the current FEN to the clipboard.
+- Flip the board view.
+- Failed screenshot scans now say that the scan failed.
+- The window title shows version 1.1.2.
+- This installer bundles Stockfish 19. Python is not required.
+- v1.1.1 remains available.
+
 ## v1.1.1
 
 - This installer bundles Stockfish 19. Python is not required.

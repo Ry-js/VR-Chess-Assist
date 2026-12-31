@@ -1,4 +1,4 @@
 """VRChat chess screenshot assistant."""
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 
