@@ -14,6 +14,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageTk
 
+from chess_assist import VERSION
 from chess_assist.pieces import render_piece
 
 from chess_assist.config import load_settings, save_settings
@@ -73,7 +74,7 @@ class ChessApp:
         self._arrows = []
         self._board_photo = None
 
-        root.title("Chess Assist")
+        root.title("Chess Assist %s" % VERSION)
         root.configure(bg=BG)
         icon = _icon_path()
         if icon:
@@ -209,7 +210,7 @@ class ChessApp:
 
         tk.Label(
             right,
-            text="Chess Assist",
+            text="Chess Assist %s" % VERSION,
             bg=BG,
             fg=INK,
             font=("Segoe UI", 18),

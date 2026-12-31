@@ -1,8 +1,15 @@
 # Changelog
 
+## v1.1.0
+
+- This installer bundles Stockfish 19. Python is not required.
+- Screenshot reading uses OpenCV board detection and warping, then local piece template matching.
+- Queen color uses a square-center brightness cutoff of 75.
+- After a screenshot, Stockfish analyzes the FEN produced from that screenshot.
+
 ## alpha-1.0.3
 
-Prerelease. This is not the latest stable release. v1.0.3 remains the latest stable release.
+Prerelease. This was not the latest stable release at the time. v1.0.3 remained the latest stable release.
 
 - Close-up 2D boards are found from the green and cream square colors, then read by matching each occupied square against `piece_templates_2d.npz`.
 - If that 2D read does not contain both kings, the reader falls back to the older gold-border board finder.

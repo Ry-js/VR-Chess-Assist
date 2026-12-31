@@ -14,8 +14,12 @@ What is in this file
 - Each cropped square is marked occupied when enough pixels differ from the
   square-corner background. The piece is then chosen by normalized
   cross-correlation against piece_templates_2d.npz, searching a small shift.
-  White and black are not split by a luminance threshold. The matcher scores
-  both colors and keeps the best template.
+  When that match is a queen, color comes from the square-center brightness:
+  a dark queen is written as q, and a lighter queen is written as Q. Other
+  pieces still keep the template's color. The cutoff is the median gray of
+  the square center, and a median below 75 is written as q. A plain mean of
+  the whole square is not used, because that mean called the close-up queen
+  on d5 black.
 - Those 2D templates are mixed. Most were cut from the close-up sample after
   that board was cropped. The close-up has no black queen, so the black queen
   template was cut from the chess.com reference board in the standard starting
@@ -33,9 +37,6 @@ Explored, and not integrated
   is a color-difference fraction, with no hole fill.
 - Piece sprite bounding-box checks are not in this reader. piece_shapes.npz is
   used to draw the on-screen board, not to accept or reject a detected piece.
-- A luminance cutoff for white versus black was tried because a plain mean
-  called the close-up queen on d5 black. That cutoff is not in this file. The
-  current matcher does not use luminance to choose the piece color.
 - Using the full standard starting position as the 2D template bank was tried
   and did not read the close-up. It is not the integrated template set.
 
@@ -707,6 +708,20 @@ def _load_bank_2d():
     return _BANK_2D
 
 
+# Square-center median gray. Dark queens on the far boards measured 45 to 67.
+# The shaded white queen on the close-up measured 84, and the other white
+# queens on these boards measured above 160.
+_QUEEN_DARK_MEDIAN = 75
+
+
+def _queen_from_brightness(patch):
+    gray = cv2.cvtColor(patch, cv2.COLOR_BGR2GRAY)
+    center = gray[20:60, 20:60]
+    if float(np.median(center)) < _QUEEN_DARK_MEDIAN:
+        return "q"
+    return "Q"
+
+
 def _classify_2d(board):
     bank = _load_bank_2d()
     rows = []
@@ -725,6 +740,8 @@ def _classify_2d(board):
                 if score > best_score:
                     best_score = score
                     best = name
+            if best in ("Q", "q"):
+                best = _queen_from_brightness(patch)
             row.append(best)
         rows.append(row)
     return rows
