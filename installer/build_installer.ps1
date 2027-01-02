@@ -26,6 +26,8 @@ python -m PyInstaller --noconfirm --clean --windowed --name ChessAssist --onedir
     --hidden-import numpy `
     --hidden-import chess_assist.recognizer `
     --hidden-import chess_assist.gui `
+    --hidden-import chess_assist.updates `
+    --hidden-import certifi `
     run_app.py
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed to build Chess Assist." }
 

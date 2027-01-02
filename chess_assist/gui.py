@@ -28,6 +28,11 @@ from chess_assist.engine import (
 )
 from chess_assist.position import Position
 from chess_assist.recognizer import recognize_bgr
+from chess_assist.updates import (
+    UpdateError,
+    download_setup,
+    fetch_latest_release,
+)
 from chess_assist.watcher import ScreenshotWatcher
 
 BG = "#241e19"
@@ -98,6 +103,7 @@ class ChessApp:
         self.root.protocol("WM_DELETE_WINDOW", self._close)
         threading.Thread(target=self._warm_engine, name="engine-warm", daemon=True).start()
         self._analyse()
+        self.root.after(600, lambda: self._check_updates(manual=False))
 
     def _build(self):
         status_bar = tk.Frame(self.root, bg=PANEL)
@@ -387,6 +393,19 @@ class ChessApp:
             padx=8,
             pady=3,
         ).pack(anchor="w", pady=(8, 0))
+        tk.Button(
+            right,
+            text="Check for updates",
+            command=lambda: self._check_updates(manual=True),
+            bg=BUTTON,
+            fg=INK,
+            activebackground=BUTTON_ON,
+            activeforeground=INK,
+            relief="flat",
+            font=("Segoe UI", 9),
+            padx=8,
+            pady=3,
+        ).pack(anchor="w", pady=(6, 0))
 
     def _refresh_palette(self):
         for key, btn in self.palette_buttons.items():
@@ -845,6 +864,82 @@ class ChessApp:
             return
         self._show_results(fen, results, "Analysis finished.")
         self._note("Waiting for a screenshot in %s." % self.settings["screenshot_dir"])
+
+    def _check_updates(self, manual=False):
+        self._note("Checking for updates." if manual else "Checking for a newer Chess Assist.")
+        threading.Thread(
+            target=self._check_updates_worker,
+            args=(manual,),
+            name="update-check",
+            daemon=True,
+        ).start()
+
+    def _check_updates_worker(self, manual):
+        try:
+            release = fetch_latest_release()
+            error = ""
+        except UpdateError as exc:
+            release = None
+            error = str(exc)
+        try:
+            self.root.after(0, lambda: self._finish_update_check(manual, release, error))
+        except tk.TclError:
+            pass
+
+    def _finish_update_check(self, manual, release, error):
+        if error or not release:
+            if manual:
+                messagebox.showinfo("Chess Assist", error or "The update check failed.")
+                self._note(error or "The update check failed.")
+            return
+        if not release.get("newer"):
+            if manual:
+                messagebox.showinfo("Chess Assist", "Chess Assist is up to date.")
+                self._note("Chess Assist is up to date.")
+            return
+        version = release.get("version") or release.get("tag")
+        agreed = messagebox.askyesno(
+            "Chess Assist update",
+            "Chess Assist %s is available. Download and install it now?" % version,
+        )
+        if not agreed:
+            self._note("Update postponed.")
+            return
+        self._note("Downloading Chess Assist %s." % version)
+        threading.Thread(
+            target=self._download_update_worker,
+            args=(release,),
+            name="update-download",
+            daemon=True,
+        ).start()
+
+    def _download_update_worker(self, release):
+        try:
+            setup = download_setup(release["url"], release.get("digest"))
+            error = ""
+        except UpdateError as exc:
+            setup = ""
+            error = str(exc)
+        try:
+            self.root.after(0, lambda: self._finish_update_download(setup, error))
+        except tk.TclError:
+            pass
+
+    def _finish_update_download(self, setup, error):
+        if error or not setup:
+            message = error or "The update download failed."
+            messagebox.showerror("Chess Assist update", message)
+            self._note(message)
+            return
+        try:
+            import subprocess
+
+            subprocess.Popen([setup], cwd=os.path.dirname(setup))
+        except OSError as exc:
+            messagebox.showerror("Chess Assist update", "Could not start Setup: %s" % exc)
+            self._note("Could not start Setup.")
+            return
+        self._close()
 
     def _close(self):
         self.watcher.stop()

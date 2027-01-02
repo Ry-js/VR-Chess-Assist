@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.1.3
+
+- Chess Assist checks GitHub for a newer stable release when it starts, and from Check for updates.
+- If a newer version is available, it asks before downloading.
+- The downloaded installer is checked against the GitHub SHA256 before Setup starts.
+- After a verified download, Chess Assist closes and Setup replaces the program folder. Settings are kept. A separate uninstall is not required.
+- The window title shows version 1.1.3.
+- This installer bundles Stockfish 19. Python is not required.
+- Version 1.1.2 remains available as a fallback.
+
 ## v1.1.2
 
 - Paste or type a FEN, then load it to set the board, side to move, and Stockfish analysis.

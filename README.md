@@ -1,10 +1,12 @@
-# Chess Assist 1.1.2
+# Chess Assist 1.1.3
 
 Chess Assist reads a new SteamVR screenshot of the VRChat 2D chess board, converts it to FEN, and shows Stockfish's two best moves.
 
 This installer bundles Stockfish 19. Python is not required.
 
-You can paste or type a FEN and load it, copy the current FEN, and flip the board view. The latest release is [v1.1.2](https://github.com/Ry-js/VR-Chess-Assist/releases/tag/v1.1.2). Download `ChessAssist-Setup.exe` from that release. [v1.1.1](https://github.com/Ry-js/VR-Chess-Assist/releases/tag/v1.1.1) remains available as the previous download.
+When Chess Assist starts, and when you choose **Check for updates**, it checks GitHub for a newer stable release. If a newer version is available, it asks before downloading. The downloaded installer is checked against the GitHub SHA256 before Setup starts. After a verified download, Chess Assist closes and Setup replaces the program folder. Settings are kept. A separate uninstall is not required.
+
+The latest release is [v1.1.3](https://github.com/Ry-js/VR-Chess-Assist/releases/tag/v1.1.3). Download `ChessAssist-Setup.exe` from that release. [v1.1.2](https://github.com/Ry-js/VR-Chess-Assist/releases/tag/v1.1.2) remains available as a fallback.
 
 Install notes are in [INSTALL.txt](INSTALL.txt). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
@@ -37,14 +39,14 @@ On first run the app installs any missing Python packages and downloads the offi
 - Paste or type a FEN, then load it to set the board, side to move, and Stockfish analysis.
 - Copy the current FEN to the clipboard.
 - Flip the board view.
-- If a screenshot scan fails, the status log says that the scan failed.
+- Use **Check for updates** to look for a newer stable release.
 
 ## Test
 
 1. Start Chess Assist.
 2. Confirm the board, the evaluation bar, and the **Analyze again** button.
 3. Confirm the green and blue move arrows.
-4. Confirm the window title shows version 1.1.2.
+4. Confirm the window title shows version 1.1.3.
 5. Take a new screenshot after the app is running.
 
 ## Uninstall
